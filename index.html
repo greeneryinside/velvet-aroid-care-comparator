@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Sortable velvet aroid care comparison covering Anthurium clarinervium and 15 related collector aroids.">
+  <title>Velvet Aroid Care Comparator</title>
+  <style>
+    :root{
+      --bg:#f5f7f3;
+      --surface:#ffffff;
+      --ink:#183126;
+      --muted:#60736a;
+      --line:#dce6df;
+      --green:#176b4d;
+      --green2:#0d5139;
+      --mint:#e7f3ed;
+      --amber:#9b6500;
+      --amber-bg:#fff5da;
+      --shadow:0 10px 30px rgba(20,53,39,.08);
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.5;
+    }
+
+    a{color:var(--green2)}
+    .wrap{max-width:1380px;margin:auto;padding:28px 18px 64px}
+
+    .hero{
+      background:linear-gradient(135deg,#103f2e,#176b4d 58%,#318565);
+      color:white;
+      border-radius:22px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:after{
+      content:"";
+      position:absolute;
+      right:-80px;
+      top:-110px;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+    .eyebrow{
+      font-size:.78rem;
+      letter-spacing:.11em;
+      text-transform:uppercase;
+      font-weight:800;
+      opacity:.82;
+    }
+    h1{font-size:clamp(2rem,5vw,3.9rem);line-height:1.02;margin:.35rem 0 .7rem}
+    .hero p{max-width:850px;margin:0;font-size:1.04rem;color:#eaf5ef}
+
+    .quick-grid{
+      display:grid;
+      grid-template-columns:repeat(7,minmax(150px,1fr));
+      gap:12px;
+      margin:18px 0 28px;
+    }
+    .quick-card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 5px 20px rgba(20,53,39,.04);
+    }
+    .quick-card b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+    .quick-card span{font-weight:800;font-size:1.04rem}
+
+    .panel{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:0 6px 24px rgba(20,53,39,.05);
+      margin-top:18px;
+      overflow:hidden;
+    }
+    .panel-head{padding:20px 20px 12px}
+    .panel-head h2{margin:0 0 4px;font-size:1.45rem}
+    .panel-head p{margin:0;color:var(--muted)}
+
+    .controls{
+      display:grid;
+      grid-template-columns:2fr repeat(4,1fr);
+      gap:10px;
+      padding:12px 20px 18px;
+    }
+    input,select{
+      width:100%;
+      border:1px solid #cad8cf;
+      background:#fff;
+      color:var(--ink);
+      border-radius:11px;
+      padding:11px 12px;
+      font:inherit;
+    }
+    input:focus,select:focus{outline:3px solid rgba(23,107,77,.14);border-color:var(--green)}
+
+    .table-wrap{overflow:auto;border-top:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse;min-width:1340px}
+    th,td{padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:.9rem}
+    th{
+      position:sticky;
+      top:0;
+      z-index:2;
+      background:#eef5f1;
+      color:#254b3b;
+      white-space:nowrap;
+      cursor:pointer;
+      user-select:none;
+    }
+    th:hover{background:#e2efe8}
+    tbody tr:hover{background:#fbfdfc}
+    .name{font-weight:800}
+    .latin{font-style:italic}
+    .tag{
+      display:inline-block;
+      border-radius:999px;
+      padding:3px 8px;
+      font-size:.76rem;
+      font-weight:750;
+      white-space:nowrap;
+    }
+    .easy{background:#e5f6ec;color:#17613f}
+    .medium{background:#fff5da;color:#865900}
+    .high{background:#ffe6e6;color:#8b3232}
+    .count{padding:0 20px 15px;color:var(--muted);font-size:.9rem}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .compact-table{min-width:720px}
+    .compact-table th{cursor:default}
+
+    .decision{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      padding:0 20px 20px;
+    }
+    .decision-card{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:15px;
+      background:#fbfdfb;
+    }
+    .decision-card h3{font-size:1rem;margin:0 0 6px}
+    .decision-card p{margin:0;color:var(--muted);font-size:.9rem}
+
+    .note{
+      margin:18px 0 0;
+      padding:16px 18px;
+      border-left:4px solid var(--green);
+      background:var(--mint);
+      border-radius:10px;
+      color:#24493a;
+    }
+    .warning{
+      border-left-color:var(--amber);
+      background:var(--amber-bg);
+      color:#684800;
+    }
+
+    .source-note{
+      margin-top:28px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    footer{color:var(--muted);font-size:.84rem;margin-top:18px}
+
+    @media(max-width:1100px){
+      .quick-grid{grid-template-columns:repeat(3,1fr)}
+      .controls{grid-template-columns:1fr 1fr}
+      .decision{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:720px){
+      .hero{padding:25px 20px}
+      .quick-grid{grid-template-columns:1fr 1fr}
+      .controls{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+      .decision{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Collector Aroid Quick-Lookup Tool</div>
+    <h1>Velvet Aroid Care Comparator</h1>
+    <p>
+      Compare Anthurium clarinervium with 15 related velvet and collector aroids by
+      light, humidity, watering trigger, substrate, growth habit, support needs,
+      pot style, temperature and care difficulty.
+    </p>
+  </section>
+
+  <section aria-labelledby="quick-title">
+    <div class="panel-head" style="padding-left:0">
+      <h2 id="quick-title">Anthurium clarinervium — Quick Reference</h2>
+      <p>Use conditions and soil moisture, not a calendar, to decide when care is needed.</p>
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card"><b>Light</b><span>Bright indirect, 6–8 h</span></div>
+      <div class="quick-card"><b>Humidity</b><span>60–80%</span></div>
+      <div class="quick-card"><b>Water trigger</b><span>Top 2.5–5 cm dry</span></div>
+      <div class="quick-card"><b>Temperature</b><span>18–27°C</span></div>
+      <div class="quick-card"><b>Feed</b><span>Every 4–6 weeks in growth</span></div>
+      <div class="quick-card"><b>Repot</b><span>About every 2–3 years</span></div>
+      <div class="quick-card"><b>Growth</b><span>Approx. 2–6 leaves/year</span></div>
+    </div>
+
+    <div class="note">
+      <strong>Baseline soil recipe:</strong>
+      35% orchid bark · 25% perlite · 20% sphagnum moss · 10% horticultural charcoal · 10% quality potting mix.
+      Favor airflow and drainage over dense, moisture-retentive soil.
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Compare 16 Velvet & Collector Aroids</h2>
+      <p>Search, filter, then click any column heading to sort.</p>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search plant, risk, pot style…">
+      <select id="genusFilter">
+        <option value="">All genera</option>
+        <option>Anthurium</option>
+        <option>Philodendron</option>
+        <option>Alocasia</option>
+      </select>
+      <select id="difficultyFilter">
+        <option value="">All difficulty levels</option>
+        <option value="Easy–Medium">Easy–Medium</option>
+        <option value="Medium">Medium</option>
+        <option value="Medium–High">Medium–High</option>
+        <option value="High">High</option>
+        <option value="Expert">Expert</option>
+      </select>
+      <select id="humidityFilter">
+        <option value="">Any humidity target</option>
+        <option value="ambient">Can work around 40–60%</option>
+        <option value="humid">Prefers 60%+</option>
+        <option value="very-humid">Best around 70%+</option>
+      </select>
+      <select id="habitFilter">
+        <option value="">All growth habits</option>
+        <option value="compact">Compact / self-heading</option>
+        <option value="crawler">Crawler</option>
+        <option value="climber">Climber</option>
+        <option value="epiphytic">Epiphytic / pendant</option>
+      </select>
+    </div>
+
+    <div id="count" class="count"></div>
+
+    <div class="table-wrap">
+      <table id="plantTable">
+        <thead>
+          <tr>
+            <th data-key="plant">Plant ↕</th>
+            <th data-key="genus">Genus ↕</th>
+            <th data-key="habit">Habit ↕</th>
+            <th data-key="light">Light ↕</th>
+            <th data-key="humidityMin">Humidity ↕</th>
+            <th data-key="water">Water trigger ↕</th>
+            <th data-key="substrate">Substrate ↕</th>
+            <th data-key="tempMin">Temperature ↕</th>
+            <th data-key="support">Support ↕</th>
+            <th data-key="pot">Pot style ↕</th>
+            <th data-key="difficulty">Difficulty ↕</th>
+            <th data-key="risk">Key risk / watch-out ↕</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="two-col">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Symptom → First Checks</h2>
+        <p>A diagnostic order for Anthurium clarinervium.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compact-table">
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Check first</th>
+              <th>Then check</th>
+              <th>Immediate adjustment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Yellowing leaves</td>
+              <td>Wet substrate / standing water</td>
+              <td>Low light, aging leaf, feeding imbalance</td>
+              <td>Pause watering until partial dry-down; verify drainage</td>
+            </tr>
+            <tr>
+              <td>Crispy brown edges</td>
+              <td>Humidity below target</td>
+              <td>Hard-water salts, underwatering, excess sun</td>
+              <td>Stabilize humidity; review water quality and soil moisture</td>
+            </tr>
+            <tr>
+              <td>Leaf curl / wilt</td>
+              <td>Root-zone moisture</td>
+              <td>Heat, dry air, root damage</td>
+              <td>Water only if substrate is actually dry; avoid automatic watering</td>
+            </tr>
+            <tr>
+              <td>New leaf stuck unfurling</td>
+              <td>Low humidity</td>
+              <td>Rapid environmental swings</td>
+              <td>Raise stable room humidity; avoid manually forcing the leaf</td>
+            </tr>
+            <tr>
+              <td>Soft stems + wet soil</td>
+              <td>Roots for rot</td>
+              <td>Oversized pot / dense mix</td>
+              <td>Remove damaged roots and repot into fresh airy substrate</td>
+            </tr>
+            <tr>
+              <td>Bleached or scorched patches</td>
+              <td>Direct afternoon sun</td>
+              <td>Grow light too close</td>
+              <td>Move to filtered light or increase lamp distance</td>
+            </tr>
+            <tr>
+              <td>Small leaves / slow growth</td>
+              <td>Light level</td>
+              <td>Humidity, root health, temperature</td>
+              <td>Improve the weakest environmental factor before adding fertilizer</td>
+            </tr>
+            <tr>
+              <td>Fine webbing / stippling</td>
+              <td>Spider mites</td>
+              <td>Nearby plants</td>
+              <td>Isolate, inspect leaf undersides and treat promptly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Clarinervium Care Decision Rules</h2>
+        <p>Fast checks before you change the routine.</p>
+      </div>
+      <div class="decision">
+        <div class="decision-card">
+          <h3>Before watering</h3>
+          <p>Confirm the upper 2.5–5 cm is dry. If still damp, wait and recheck rather than watering by date.</p>
+        </div>
+        <div class="decision-card">
+          <h3>Before increasing fertilizer</h3>
+          <p>Confirm light, humidity, temperature and root health are adequate. More feed does not fix poor conditions.</p>
+        </div>
+        <div class="decision-card">
+          <h3>Before repotting</h3>
+          <p>Look for crowded roots, degraded mix or drainage changes. Move only slightly up in pot size.</p>
+        </div>
+        <div class="decision-card">
+          <h3>Before adding direct sun</h3>
+          <p>Use bright filtered light first. Velvet foliage can scorch when exposure increases too abruptly.</p>
+        </div>
+      </div>
+      <div class="note warning" style="margin:0 20px 20px">
+        <strong>Important:</strong> the comparison ranges below are practical indoor targets, not fixed watering schedules.
+        Pot size, substrate, airflow, season and acclimation can shift how quickly each plant dries.
+      </div>
+    </div>
+  </section>
+
+  <p class="source-note">
+    Anthurium clarinervium baseline data compiled from and expanded on this guide:
+    <a href="https://greeneryinside.com/anthurium-clarinervium-care/">Anthurium clarinervium care guide</a>.
+  </p>
+
+  <footer>
+    Reference purpose: side-by-side indoor care planning for related aroids. Cultivar, clone, local climate and growing medium can change performance.
+  </footer>
+</main>
+
+<script>
+const plants = [
+  {plant:"Anthurium clarinervium",genus:"Anthurium",habit:"Compact terrestrial",habitGroup:"compact",light:"Bright indirect; 6–8 h filtered",humidity:"60–80%",humidityMin:60,water:"Top 2.5–5 cm dry",substrate:"Very airy aroid mix; bark-forward",temp:"18–27°C",tempMin:18,support:"Usually none",pot:"Wide, moderately shallow; snug",difficulty:"Medium",risk:"Root rot from dense/wet soil"},
+  {plant:"Anthurium crystallinum",genus:"Anthurium",habit:"Compact / short-stemmed",habitGroup:"compact",light:"Bright indirect",humidity:"60–80%",humidityMin:60,water:"Top 2–4 cm dry",substrate:"Airy aroid mix with bark + perlite",temp:"18–27°C",tempMin:18,support:"Usually none",pot:"Moderate depth; strong drainage",difficulty:"Medium",risk:"Overwatering; cold conditions"},
+  {plant:"Anthurium magnificum",genus:"Anthurium",habit:"Compact terrestrial",habitGroup:"compact",light:"Bright indirect",humidity:"60–80%",humidityMin:60,water:"Top 2–5 cm dry",substrate:"Chunky, oxygen-rich aroid mix",temp:"18–29°C",tempMin:18,support:"Usually none",pot:"Stable pot for large foliage",difficulty:"Medium–High",risk:"Heavy wet media; low humidity"},
+  {plant:"Anthurium forgetii",genus:"Anthurium",habit:"Compact / epiphytic tendency",habitGroup:"epiphytic",light:"Medium–bright indirect",humidity:"60–80%",humidityMin:60,water:"Allow slight upper-layer dry-down",substrate:"Fine-to-medium airy aroid mix",temp:"18–28°C",tempMin:18,support:"None",pot:"Small-to-moderate, well drained",difficulty:"Medium–High",risk:"Humidity swings; soggy roots"},
+  {plant:"Anthurium warocqueanum",genus:"Anthurium",habit:"Epiphytic / pendant",habitGroup:"epiphytic",light:"Bright indirect; avoid harsh sun",humidity:"70–90%",humidityMin:70,water:"Keep lightly even; never waterlogged",substrate:"Extremely airy, fast-draining mix",temp:"20–28°C",tempMin:20,support:"Plank/pole optional",pot:"Snug pot or airy basket",difficulty:"Expert",risk:"Acclimation shock; root loss; dry-air damage"},
+  {plant:"Anthurium veitchii",genus:"Anthurium",habit:"Epiphytic / pendant",habitGroup:"epiphytic",light:"Bright indirect",humidity:"60–80%",humidityMin:60,water:"Top layer partially dry",substrate:"Very chunky epiphytic aroid mix",temp:"18–29°C",tempMin:18,support:"Mount/basket optional",pot:"Airy pot or basket",difficulty:"Medium–High",risk:"Slow drying in dense media"},
+  {plant:"Anthurium regale",genus:"Anthurium",habit:"Large terrestrial",habitGroup:"compact",light:"Bright indirect",humidity:"70–90%",humidityMin:70,water:"Slight upper dry-down; consistent moisture",substrate:"Chunky, moisture-balanced aroid mix",temp:"20–28°C",tempMin:20,support:"Usually none",pot:"Stable, well-drained container",difficulty:"High",risk:"Low humidity; root stress"},
+  {plant:"Anthurium luxurians",genus:"Anthurium",habit:"Compact terrestrial",habitGroup:"compact",light:"Medium–bright indirect",humidity:"60–80%",humidityMin:60,water:"Top 2–4 cm dry",substrate:"Airy mix with moderate moisture retention",temp:"18–28°C",tempMin:18,support:"None",pot:"Moderate, well drained",difficulty:"Medium–High",risk:"Waterlogging; heat + dry-air stress"},
+  {plant:"Anthurium papillilaminum",genus:"Anthurium",habit:"Compact terrestrial",habitGroup:"compact",light:"Bright indirect",humidity:"70–85%",humidityMin:70,water:"Partial dry-down; avoid full drought",substrate:"Very airy organic aroid mix",temp:"20–28°C",tempMin:20,support:"Usually none",pot:"Snug, high-drainage pot",difficulty:"High",risk:"Environment swings; root rot"},
+  {plant:"Anthurium metallicum",genus:"Anthurium",habit:"Large, upright / short-stemmed",habitGroup:"compact",light:"Bright indirect",humidity:"70–85%",humidityMin:70,water:"Slight upper dry-down",substrate:"Chunky, high-airflow aroid mix",temp:"20–28°C",tempMin:20,support:"Stake if needed",pot:"Stable container with strong drainage",difficulty:"High",risk:"Dry air; prolonged wet roots"},
+  {plant:"Philodendron gloriosum",genus:"Philodendron",habit:"Horizontal crawler",habitGroup:"crawler",light:"Medium–bright indirect",humidity:"50–70%",humidityMin:50,water:"Top 2.5–5 cm dry",substrate:"Chunky, well-draining aroid mix",temp:"18–29°C",tempMin:18,support:"No pole; let rhizome crawl",pot:"Wide/rectangular, shallow-to-moderate",difficulty:"Medium",risk:"Buried rhizome; soggy media"},
+  {plant:"Philodendron melanochrysum",genus:"Philodendron",habit:"Climber",habitGroup:"climber",light:"Bright indirect",humidity:"50–70%",humidityMin:50,water:"Top 3–5 cm dry",substrate:"Chunky aroid mix",temp:"18–30°C",tempMin:18,support:"Moss pole/plank recommended",pot:"Moderate pot + vertical support",difficulty:"Medium–High",risk:"Small leaves without support/light"},
+  {plant:"Philodendron verrucosum",genus:"Philodendron",habit:"Climber",habitGroup:"climber",light:"Medium–bright indirect",humidity:"60–80%",humidityMin:60,water:"Top 2–4 cm dry",substrate:"Airy mix that stays lightly moist",temp:"20–28°C",tempMin:20,support:"Moss pole/plank recommended",pot:"Moderate pot + support",difficulty:"High",risk:"Heat/dry-air stress; spider mites"},
+  {plant:"Philodendron micans",genus:"Philodendron",habit:"Climber / trailing",habitGroup:"climber",light:"Medium–bright indirect",humidity:"40–60%",humidityMin:40,water:"Top 3–5 cm dry",substrate:"Well-draining aroid/houseplant mix",temp:"18–29°C",tempMin:18,support:"Optional; trails or climbs",pot:"Standard draining pot",difficulty:"Easy–Medium",risk:"Leggy growth in low light"},
+  {plant:"Philodendron 'Splendid'",genus:"Philodendron",habit:"Climber",habitGroup:"climber",light:"Bright indirect",humidity:"50–70%",humidityMin:50,water:"Top 3–5 cm dry",substrate:"Chunky aroid mix",temp:"18–29°C",tempMin:18,support:"Moss pole/plank recommended",pot:"Moderate pot + support",difficulty:"Medium",risk:"Overwatering; weak sizing without support"},
+  {plant:"Alocasia reginula 'Black Velvet'",genus:"Alocasia",habit:"Compact terrestrial",habitGroup:"compact",light:"Medium–bright indirect",humidity:"50–70%",humidityMin:50,water:"Let upper layer dry; avoid constant wetness",substrate:"Very free-draining, airy mix",temp:"18–29°C",tempMin:18,support:"None",pot:"Small-to-moderate; excellent drainage",difficulty:"Medium",risk:"Corm/root rot from overwatering"}
+];
+
+let sortKey="plant";
+let sortAsc=true;
+
+const tbody=document.querySelector("#plantTable tbody");
+const search=document.querySelector("#search");
+const genusFilter=document.querySelector("#genusFilter");
+const difficultyFilter=document.querySelector("#difficultyFilter");
+const humidityFilter=document.querySelector("#humidityFilter");
+const habitFilter=document.querySelector("#habitFilter");
+const count=document.querySelector("#count");
+
+function difficultyClass(value){
+  if(value==="Easy–Medium") return "easy";
+  if(value==="Medium" || value==="Medium–High") return "medium";
+  return "high";
+}
+
+function humidityPass(p,filter){
+  if(!filter) return true;
+  if(filter==="ambient") return p.humidityMin<=50;
+  if(filter==="humid") return p.humidityMin>=60;
+  if(filter==="very-humid") return p.humidityMin>=70;
+  return true;
+}
+
+function normalized(v){
+  if(typeof v==="number") return v;
+  return String(v).toLowerCase();
+}
+
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const genus=genusFilter.value;
+  const difficulty=difficultyFilter.value;
+  const humidity=humidityFilter.value;
+  const habit=habitFilter.value;
+
+  let rows=plants.filter(function(p){
+    const haystack=Object.values(p).join(" ").toLowerCase();
+    return (!q || haystack.includes(q))
+      && (!genus || p.genus===genus)
+      && (!difficulty || p.difficulty===difficulty)
+      && humidityPass(p,humidity)
+      && (!habit || p.habitGroup===habit);
+  });
+
+  rows.sort(function(a,b){
+    const av=normalized(a[sortKey]);
+    const bv=normalized(b[sortKey]);
+    if(av<bv) return sortAsc?-1:1;
+    if(av>bv) return sortAsc?1:-1;
+    return 0;
+  });
+
+  tbody.innerHTML="";
+  rows.forEach(function(p){
+    const tr=document.createElement("tr");
+    tr.innerHTML=
+      "<td class='name latin'>"+p.plant+"</td>"+
+      "<td>"+p.genus+"</td>"+
+      "<td>"+p.habit+"</td>"+
+      "<td>"+p.light+"</td>"+
+      "<td>"+p.humidity+"</td>"+
+      "<td>"+p.water+"</td>"+
+      "<td>"+p.substrate+"</td>"+
+      "<td>"+p.temp+"</td>"+
+      "<td>"+p.support+"</td>"+
+      "<td>"+p.pot+"</td>"+
+      "<td><span class='tag "+difficultyClass(p.difficulty)+"'>"+p.difficulty+"</span></td>"+
+      "<td>"+p.risk+"</td>";
+    tbody.appendChild(tr);
+  });
+
+  count.textContent=rows.length+" of "+plants.length+" plants shown";
+}
+
+[search,genusFilter,difficultyFilter,humidityFilter,habitFilter].forEach(function(el){
+  el.addEventListener("input",render);
+  el.addEventListener("change",render);
+});
+
+document.querySelectorAll("th[data-key]").forEach(function(th){
+  th.addEventListener("click",function(){
+    const key=th.getAttribute("data-key");
+    if(sortKey===key){
+      sortAsc=!sortAsc;
+    }else{
+      sortKey=key;
+      sortAsc=true;
+    }
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
